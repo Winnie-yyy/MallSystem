@@ -1,0 +1,76 @@
+.address-page{
+  max-width:800px;
+  margin:40px auto;
+  font-family:Arial, Helvetica, sans-serif;
+  color:#333;
+}
+
+.address-page h2{
+  margin-bottom:20px;
+  color:#222;
+  font-weight:600;
+}
+
+.address-card{
+  background:#ffffff;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.08);
+}
+
+.form-row{
+  display:flex;
+  gap:15px;
+  margin-bottom:15px;
+}
+
+input,select,textarea{
+  flex:1;
+  padding:10px;
+  border:1px solid #ddd;
+  border-radius:6px;
+  font-size:14px;
+  color:#333;
+  background:#fafafa;
+}
+
+input::placeholder,
+textarea::placeholder{
+  color:#999;
+}
+
+textarea{
+  width:100%;
+  min-height:80px;
+  resize:none;
+  margin-bottom:15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+  outline:none;
+  border-color:#409eff;
+  background:#fff;
+}
+
+.checkbox label{
+  color:#666;
+  font-size:14px;
+}
+
+.save-btn{
+  width:100%;
+  background:#409eff;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:6px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.save-btn:hover{
+  background:#2f8ae5;
+}
