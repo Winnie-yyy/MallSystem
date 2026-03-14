@@ -17,7 +17,7 @@ function App() {
       {/* 导航栏 */}
       <Navbar />
       <div className="max-w-6xl mx-auto p-6">
-        <h1 className="text-3xl font-bold">欢迎来到我的商城</h1>
+        <h1 className="text-3xl font-bold">让校园生活更简单</h1>
       </div>
       {/* 页面内容 */}
       <div className="max-w-6xl mx-auto p-6">

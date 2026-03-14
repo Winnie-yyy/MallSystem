@@ -1,199 +1,177 @@
 import React, { useState } from "react";
-import  pcaa  from "china-area-data";
 import "./address.css";
 
 export default function Address() {
 
-  const [form,setForm] = useState({
-    name:"",
-    phone:"",
-    province:"",
-    city:"",
-    district:"",
-    detail:"",
-    is_default:false
-  })
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    campus: "",
+    area: "",
+    building: "",
+    detail: "",
+    is_default: false
+  });
 
-  const [addresses,setAddresses] = useState([])
+  const [addresses, setAddresses] = useState([]);
 
-  const provinces = pcaa["86"]
-  const cities = form.province ? pcaa[form.province] : {}
-  const districts = form.city ? pcaa[form.city] : {}
+  const campusData = {
+    崂山: ["北海苑", "东海苑", "南海苑", "中海苑"],
+    浮山: ["文苑", "博苑", "学苑"],
+    鱼山: ["海韵苑", "松竹苑"],
+    西海岸: ["蓝海苑", "金沙苑", "珊瑚苑"]
+  };
 
-  const handleChange=(e)=>{
-    const {name,value,type,checked}=e.target
+  const buildings = Array.from({ length: 10 }, (_, i) => i + 1);
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+
     setForm({
       ...form,
-      [name]: type==="checkbox"?checked:value
-    })
-  }
+      [name]: type === "checkbox" ? checked : value
+    });
+  };
 
-  const handleProvince=(e)=>{
-    const value=e.target.value
+  const handleCampus = (e) => {
     setForm({
       ...form,
-      province:value,
-      city:"",
-      district:""
-    })
-  }
+      campus: e.target.value,
+      area: "",
+      building: ""
+    });
+  };
 
-  const handleCity=(e)=>{
-    const value=e.target.value
+  const handleArea = (e) => {
     setForm({
       ...form,
-      city:value,
-      district:""
-    })
-  }
+      area: e.target.value,
+      building: ""
+    });
+  };
 
-  const handleDistrict=(e)=>{
-    setForm({
-      ...form,
-      district:e.target.value
-    })
-  }
+  const areas = form.campus ? campusData[form.campus] : [];
 
-  const submitAddress=(e)=>{
-    e.preventDefault()
+  const submitAddress = (e) => {
 
-    if(!form.name || !form.phone){
-      alert("请填写姓名和电话")
-      return
+    e.preventDefault();
+
+    if (!form.name || !form.phone) {
+      alert("请填写姓名和手机号");
+      return;
     }
 
-    const newAddress={
+    const newAddress = {
       ...form,
-      id:Date.now()
-    }
+      id: Date.now()
+    };
 
-    let newList=[...addresses]
+    let list = [...addresses];
 
-    if(form.is_default){
-      newList=newList.map(a=>({
+    if (form.is_default) {
+      list = list.map(a => ({
         ...a,
-        is_default:false
-      }))
+        is_default: false
+      }));
     }
 
-    newList.push(newAddress)
+    list.push(newAddress);
 
-    setAddresses(newList)
+    setAddresses(list);
 
     setForm({
-      name:"",
-      phone:"",
-      province:"",
-      city:"",
-      district:"",
-      detail:"",
-      is_default:false
-    })
-  }
+      name: "",
+      phone: "",
+      campus: "",
+      area: "",
+      building: "",
+      detail: "",
+      is_default: false
+    });
 
-  const deleteAddress=(id)=>{
-    const list=addresses.filter(a=>a.id!==id)
-    setAddresses(list)
-  }
+  };
 
-  const setDefault=(id)=>{
-    const list=addresses.map(a=>({
+  const deleteAddress = (id) => {
+    setAddresses(addresses.filter(a => a.id !== id));
+  };
+
+  const setDefault = (id) => {
+
+    const list = addresses.map(a => ({
       ...a,
-      is_default:a.id===id
-    }))
-    setAddresses(list)
-  }
+      is_default: a.id === id
+    }));
+
+    setAddresses(list);
+
+  };
 
   return (
 
-<div style={{padding:"30px"}}>
+<div className="address-container">
 
-<h2>新增收货地址</h2>
+<h2 className="title">新增收货地址</h2>
 
-<form onSubmit={submitAddress}>
+<form className="address-form" onSubmit={submitAddress}>
 
-<div>
-
+<div className="form-row">
 <label>收货人</label>
-
-<input
-name="name"
-value={form.name}
-onChange={handleChange}
-/>
-
+<input name="name" value={form.name} onChange={handleChange}/>
 </div>
 
-<div>
-
+<div className="form-row">
 <label>手机号</label>
-
-<input
-name="phone"
-value={form.phone}
-onChange={handleChange}
-/>
-
+<input name="phone" value={form.phone} onChange={handleChange}/>
 </div>
 
-<div>
+<div className="form-row">
+<label>校区</label>
 
-<label>省</label>
+<select value={form.campus} onChange={handleCampus}>
 
-<select
-value={form.province}
-onChange={handleProvince}
->
+<option value="">选择校区</option>
 
-<option value="">选择省</option>
-
-{Object.entries(provinces).map(([code,name])=>(
-<option key={code} value={code}>{name}</option>
+{Object.keys(campusData).map(campus=>(
+<option key={campus} value={campus}>{campus}</option>
 ))}
 
 </select>
 
 </div>
 
-<div>
+<div className="form-row">
 
-<label>市</label>
+<label>宿舍区</label>
 
-<select
-value={form.city}
-onChange={handleCity}
->
+<select value={form.area} onChange={handleArea}>
 
-<option value="">选择市</option>
+<option value="">选择宿舍区</option>
 
-{Object.entries(cities).map(([code,name])=>(
-<option key={code} value={code}>{name}</option>
+{areas.map(area=>(
+<option key={area} value={area}>{area}</option>
 ))}
 
 </select>
 
 </div>
 
-<div>
+<div className="form-row">
 
-<label>区</label>
+<label>楼号</label>
 
-<select
-value={form.district}
-onChange={handleDistrict}
->
+<select name="building" value={form.building} onChange={handleChange}>
 
-<option value="">选择区</option>
+<option value="">选择楼号</option>
 
-{Object.entries(districts).map(([code,name])=>(
-<option key={code} value={code}>{name}</option>
+{buildings.map(b=>(
+<option key={b} value={b}>{b}号楼</option>
 ))}
 
 </select>
 
 </div>
 
-<div>
+<div className="form-row">
 
 <label>详细地址</label>
 
@@ -201,11 +179,12 @@ onChange={handleDistrict}
 name="detail"
 value={form.detail}
 onChange={handleChange}
+placeholder="例如：302宿舍"
 />
 
 </div>
 
-<div>
+<div className="form-checkbox">
 
 <label>
 
@@ -222,60 +201,51 @@ onChange={handleChange}
 
 </div>
 
-<button type="submit">保存地址</button>
+<button className="save-btn">
+保存地址
+</button>
 
 </form>
 
-<hr/>
-
-<h2>地址列表</h2>
+<h2 className="title">地址列表</h2>
 
 {addresses.length===0 && <p>暂无地址</p>}
 
 {addresses.map(addr=>(
 
-<div
-key={addr.id}
-style={{
-border:"1px solid #ddd",
-padding:"10px",
-marginBottom:"10px"
-}}
->
+<div key={addr.id} className="address-card">
 
-<p>
+<div className="address-header">
 
 <strong>{addr.name}</strong>
+
 {addr.is_default && (
-<span style={{color:"red",marginLeft:"10px"}}>
+<span className="default-tag">
 默认
 </span>
 )}
 
-</p>
+</div>
 
 <p>{addr.phone}</p>
 
 <p>
-
-{provinces[addr.province]}{" "}
-{cities[addr.city]}{" "}
-{districts[addr.district]}
-
+{addr.campus} {addr.area} {addr.building}号楼
 </p>
 
 <p>{addr.detail}</p>
+
+<div className="address-actions">
 
 <button onClick={()=>setDefault(addr.id)}>
 设为默认
 </button>
 
-<button
-style={{marginLeft:"10px"}}
-onClick={()=>deleteAddress(addr.id)}
->
+<button onClick={()=>deleteAddress(addr.id)}>
 删除
 </button>
+
+</div>
 
 </div>
 
@@ -283,7 +253,5 @@ onClick={()=>deleteAddress(addr.id)}
 
 </div>
 
-)
-
-
+  );
 }

@@ -47,16 +47,17 @@ function ProductList() {
   };
 
   return (
+
     <div className="max-w-7xl mx-auto px-6">
 
       {/* Banner */}
       <div className="bg-blue-600 text-white rounded-xl p-8 mb-8">
         <h1 className="text-3xl font-bold">
-          便民商城系统
+          OUC校园商城
         </h1>
 
         <p className="mt-2 text-blue-100">
-          发现优质商品，享受购物乐趣
+          发现校园好物，让生活更便利
         </p>
       </div>
 
@@ -71,7 +72,7 @@ function ProductList() {
 
           <input
             type="text"
-            placeholder="搜索商品..."
+            placeholder="搜索商品、书籍、二手商品..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="border rounded-lg px-4 py-2 w-64"
@@ -101,9 +102,15 @@ function ProductList() {
             <Link to={`/products/${product.id}`}>
 
               {/* 商品图片 */}
-              <div className="h-40 bg-gray-200 rounded mb-3 flex items-center justify-center text-4xl">
-                📦
-              </div>
+              <img
+                src={
+                  product.images && product.images.length > 0
+                    ? product.images[0].image_url
+                    : "https://picsum.photos/300"
+                }
+                alt={product.name}
+                className="h-40 w-full object-cover rounded mb-3"
+              />
 
               <h3 className="font-semibold text-lg">
                 {product.name}
@@ -153,6 +160,7 @@ function ProductList() {
       </div>
 
     </div>
+
   );
 }
 
